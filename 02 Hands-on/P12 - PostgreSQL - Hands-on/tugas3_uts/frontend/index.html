@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengumuman Himpunan — IF ITERA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pengumuman Himpunan</h1>
+    <nav>
+      <a href="#daftar">Daftar Pengumuman</a>
+      <a href="#tambah">Tambah Pengumuman</a>
+      <a href="#kategori-baru">Tambah Kategori</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="kategori-baru" class="panel">
+      <h2>Tambah Kategori</h2>
+      <form id="form-kategori">
+        <input id="nama-kategori" type="text" placeholder="Nama kategori (mis. Lomba)" required>
+        <button type="submit">Simpan Kategori</button>
+      </form>
+    </section>
+
+    <section id="tambah" class="panel">
+      <h2>Tambah Pengumuman</h2>
+      <form id="form-item">
+        <label>
+          Judul
+          <input id="judul" type="text" required minlength="3">
+        </label>
+        <label>
+          Isi Pengumuman
+          <textarea id="isi" rows="3" required minlength="5"></textarea>
+        </label>
+        <div class="baris">
+          <label>
+            Kategori
+            <select id="kategori-id" required></select>
+          </label>
+          <label>
+            Prioritas (1–3)
+            <select id="prioritas">
+              <option value="1">1 - Biasa</option>
+              <option value="2">2 - Penting</option>
+              <option value="3">3 - Mendesak</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Kirim ke Server</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="daftar">
+      <h2>Daftar Pengumuman</h2>
+      <div id="daftar-item" class="kolom"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pengumuman Himpunan — NIM 123140190 (Fetch ke FastAPI + PostgreSQL)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

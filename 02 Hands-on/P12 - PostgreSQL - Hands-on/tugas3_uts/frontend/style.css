@@ -1,0 +1,109 @@
+:root {
+  --utama: hsl(252, 60%, 40%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  line-height: 1.6;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+header h1 {
+  color: var(--utama);
+  margin-bottom: 8px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+nav a {
+  color: var(--utama);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #b45309;
+}
+
+.panel {
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #a1a1aa;
+  border-radius: 6px;
+}
+
+.baris {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--utama);
+  background: var(--utama);
+  color: white;
+  cursor: pointer;
+}
+
+button.hapus {
+  background: white;
+  color: #991b1b;
+  border-color: #991b1b;
+}
+
+.kolom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .kolom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pengumuman {
+  border: 2px solid var(--utama);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.pengumuman h3 {
+  margin-top: 0;
+  color: var(--utama);
+}
+
+footer {
+  margin-top: 32px;
+  color: #52525b;
+  font-size: 0.9rem;
+}
