@@ -12,11 +12,19 @@ app.add_middleware(
 )
 
 DATA: list[dict] = [
-    {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
-    {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
-    {"kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
-    {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
+    {"id": 1, "kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
+    {"id": 2, "kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
+    {"id": 3, "kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
+    {"id": 4, "kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
+
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
+class MatkulOut(MatkulIn):
+    id: int
 
 @app.get("/")
 def beranda():
@@ -40,5 +48,26 @@ def detail_matkul(kode: str):
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}"}
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
-# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(m: MatkulIn):
+    for item in DATA:
+        if item["kode"] == m.kode:
+            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    next_id = max((item.get("id", 0) for item in DATA), default=0) + 1
+    baru = {"id": next_id, **m.model_dump()}
+    DATA.append(baru)
+    return baru
+
+# TODO 4 (sebagian): PUT /matkul/{kode}, 404 bila kode tidak ada
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, m: MatkulIn):
+    for item in DATA:
+        if item["kode"] == kode:
+            item["kode"] = m.kode
+            item["nama"] = m.nama
+            item["sks"] = m.sks
+            return item
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+# TODO 4: DELETE /matkul/{kode} (204) -> dikerjakan di Bagian 4
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
