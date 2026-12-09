@@ -13,3 +13,4 @@ class Matkul(Base):
         CheckConstraint("sks BETWEEN 1 AND 6", name="ck_matkul_sks"),
         nullable=False,
     )
+    deskripsi: Mapped[str | None] = mapped_column(Text, nullable=True)
